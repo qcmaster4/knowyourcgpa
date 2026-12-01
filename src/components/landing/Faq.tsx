@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { Card } from '@/components/ui/Card'
 
 const LANDING_FAQ = [
   {
@@ -25,21 +26,21 @@ const LANDING_FAQ = [
 
 export function Faq() {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 sm:py-16">
+    <section id="faq" className="scroll-mt-16 border-b border-white/[0.08]">
+      <div className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-xl">
-          <h2 className="text-2xl font-medium tracking-tight text-text sm:text-3xl text-balance">
+          <h2 className="display-section text-2xl text-text sm:text-[34px] text-balance">
             Questions &amp; answers
           </h2>
         </div>
 
-        <div className="mt-8 divide-y divide-border rounded-xl border border-border bg-surface">
+        <Card className="mt-8 divide-y divide-border overflow-hidden">
           {LANDING_FAQ.map((item) => (
             <details key={item.q} className="group">
-              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-text hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+              <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-text transition-colors duration-150 hover:bg-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70">
                 <span>{item.q}</span>
                 <ChevronDown
-                  className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-150 group-open:rotate-180"
+                  className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-150 ease-[var(--ease-ui)] group-open:rotate-180"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -49,7 +50,7 @@ export function Faq() {
               </p>
             </details>
           ))}
-        </div>
+        </Card>
       </div>
     </section>
   )

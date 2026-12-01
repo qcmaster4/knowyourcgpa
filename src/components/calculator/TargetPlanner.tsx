@@ -53,7 +53,7 @@ export function TargetPlanner({ semesters, embedded = false }: TargetPlannerProp
   const body = (
     <div className="space-y-3">
       <div>
-        <h3 className="text-sm font-medium text-text">Target planner</h3>
+        <h3 className="text-sm font-medium tracking-[-0.01em] text-text">Target planner</h3>
         <p className="mt-0.5 text-xs text-text-secondary">
           See the average SGPA needed across your remaining {plan.remainingCount}{' '}
           {plan.remainingCount === 1 ? 'semester' : 'semesters'}.
@@ -75,7 +75,7 @@ export function TargetPlanner({ semesters, embedded = false }: TargetPlannerProp
           onChange={(e) => handleChange(e.target.value)}
           placeholder="e.g. 9.00…"
           aria-invalid={error !== null}
-          className={`mt-1.5 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          className={`mt-1.5 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
             error ? 'border-danger' : 'border-border-strong'
           }`}
         />
@@ -87,7 +87,7 @@ export function TargetPlanner({ semesters, embedded = false }: TargetPlannerProp
       </div>
 
       {plan.requiredAverageSgpa !== null && !error ? (
-        <div className="rounded-lg border border-border bg-bg px-3 py-2.5 text-xs leading-relaxed">
+        <div className="rounded-lg border border-border bg-raised px-3 py-2.5 text-xs leading-relaxed">
           {plan.isAlreadyMet ? (
             <p className="text-accent">
               Target already secured — any passing SGPA in the remaining{' '}

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { MDM_COURSE3, TRACKS, VEC_OPTIONS } from '@/data/curriculum'
 import type { CgpaResult, CompleteProfile } from '@/lib/calc'
 import { formatDisplayDate, formatGradePointLabel, formatScore } from '@/lib/format'
@@ -15,6 +16,8 @@ export function PrintSheet({
   result,
   previewVisible = false,
 }: PrintSheetProps) {
+  const [generatedDate] = useState(() => formatDisplayDate())
+
   const wrapperClass = previewVisible
     ? 'block bg-white text-neutral-900 p-6 sm:p-10 rounded-xl border border-neutral-300'
     : 'hidden print:block bg-white text-neutral-900'
@@ -23,7 +26,7 @@ export function PrintSheet({
     <section aria-label="Printable CGPA report" className={wrapperClass}>
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-300 pb-4">
         <div>
-          <h1 className="text-xl font-semibold text-neutral-950">
+          <h1 className="text-xl font-semibold tracking-tight text-neutral-950">
             CGPA Calci — Academic Summary
           </h1>
           <p className="mt-0.5 text-xs text-neutral-600">
@@ -42,7 +45,7 @@ export function PrintSheet({
         </div>
 
         <div className="text-right">
-          <p className="text-xs text-neutral-600">Generated {formatDisplayDate()}</p>
+          <p className="text-xs text-neutral-600">Generated {generatedDate}</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-neutral-950 tabular-nums">
             CGPA {formatScore(result.cgpa)}
           </p>

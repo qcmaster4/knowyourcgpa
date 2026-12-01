@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { Card } from '@/components/ui/Card'
 import { isProfileComplete } from '@/lib/calc'
 import { useAppStore } from '@/lib/store'
 
@@ -10,23 +11,23 @@ export function FinalCta() {
 
   return (
     <section>
-      <div className="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 sm:py-16">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
+      <div className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-24">
+        <Card className="flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-10">
           <div>
-            <h2 className="text-xl font-medium tracking-tight text-text sm:text-2xl">
+            <h2 className="display-section text-xl text-text sm:text-2xl">
               Ready to check your numbers?
             </h2>
-            <p className="mt-1.5 text-sm text-text-secondary">
+            <p className="mt-2 text-sm text-text-secondary">
               Takes under 30 seconds to set your track and start entering scores.
             </p>
           </div>
           <Link
             href={hasProfile ? '/calculator' : '/start'}
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-bg transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="strata-btn-violet inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-[#c4b5fd]/50 bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-6 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(109,40,217,0.4)] transition-colors duration-150 hover:from-[#6d28d9] hover:to-[#8b5cf6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ff0ec]"
           >
             {hasProfile ? 'Continue to calculator' : 'Start calculating'}
           </Link>
-        </div>
+        </Card>
       </div>
     </section>
   )

@@ -71,7 +71,7 @@ export function SettingsSheet({
             value={profile.name}
             onChange={(e) => storeActions.setProfile({ name: e.target.value })}
             placeholder="e.g. Aarav Sharma…"
-            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 text-base text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 text-base text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           />
         </div>
 
@@ -87,10 +87,10 @@ export function SettingsSheet({
                 storeActions.setProfile({ track: e.target.value as TrackId })
                 onNotify('Updated specialization track')
               }}
-              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-[#16161A] px-3 text-sm text-[#ECECEF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 text-sm text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
             >
               {(['aiml', 'csec'] as const).map((id) => (
-                <option key={id} value={id} className="bg-[#16161A] text-[#ECECEF]">
+                <option key={id} value={id} className="bg-raised text-text">
                   {TRACKS[id].short} — {TRACKS[id].name}
                 </option>
               ))}
@@ -108,10 +108,10 @@ export function SettingsSheet({
                 storeActions.setProfile({ mdm: e.target.value as MdmId })
                 onNotify('Updated MDM minor')
               }}
-              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-[#16161A] px-3 text-sm text-[#ECECEF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 text-sm text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
             >
               {(['bi', 'ie', 'bd', 'rb'] as const).map((id) => (
-                <option key={id} value={id} className="bg-[#16161A] text-[#ECECEF]">
+                <option key={id} value={id} className="bg-raised text-text">
                   {MDM_COURSE3[id].title} ({MDM_COURSE3[id].code})
                 </option>
               ))}
@@ -129,10 +129,10 @@ export function SettingsSheet({
                 storeActions.setProfile({ vec: e.target.value as VecId })
                 onNotify('Updated VEC course')
               }}
-              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-[#16161A] px-3 text-sm text-[#ECECEF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 text-sm text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
             >
               {(['vec02', 'vec03', 'vec04', 'vec05'] as const).map((id) => (
-                <option key={id} value={id} className="bg-[#16161A] text-[#ECECEF]">
+                <option key={id} value={id} className="bg-raised text-text">
                   {VEC_OPTIONS[id].code} — {VEC_OPTIONS[id].name}
                 </option>
               ))}
@@ -146,7 +146,7 @@ export function SettingsSheet({
 
         <div className="space-y-3 border-t border-border pt-4">
           <p className="text-xs leading-relaxed text-text-secondary">
-            All data is stored only in this browser&apos;s <span className="font-mono">localStorage</span>. Nothing is ever sent to any server.
+            All data is stored only in this browser&apos;s <span className="font-mono text-text">localStorage</span>. Nothing is ever sent to any server.
           </p>
 
           {!confirmClear ? (
@@ -159,7 +159,7 @@ export function SettingsSheet({
               Clear all my data
             </Button>
           ) : (
-            <div className="rounded-xl border border-danger/40 bg-danger/10 p-3.5">
+            <div className="rounded-xl border border-danger/45 bg-danger/10 p-3.5">
               <p className="text-sm font-medium text-text">
                 Erase all saved scores and track setup?
               </p>

@@ -99,7 +99,7 @@ export function Sheet({
       role="presentation"
     >
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-[2px] transition-opacity duration-150 ease-out"
+        className="fixed inset-0 bg-black/75 transition-opacity duration-150 ease-[var(--ease-ui)]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -109,15 +109,15 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-2xl border border-border-strong bg-surface shadow-2xl outline-none sm:rounded-xl ${maxWidthClass}`}
+        className={`relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-2xl border border-border-strong bg-surface panel-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:rounded-xl ${maxWidthClass}`}
       >
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden" aria-hidden="true">
-          <div className="h-1 w-9 rounded-full bg-white/15" />
+          <div className="h-1 w-9 rounded-full bg-border-strong" />
         </div>
 
-        <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3 sm:px-5 sm:py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-medium text-text">
+            <h2 id={titleId} className="text-base font-medium tracking-[-0.015em] text-text">
               {title}
             </h2>
             {subtitle ? (
@@ -128,13 +128,13 @@ export function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-white/[0.06] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-raised hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-5">
+        <div className="overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
           {children}
         </div>
       </div>

@@ -162,7 +162,7 @@ function ScoreSheetBody({
         ]}
         value={tab}
         onChange={setTab}
-        className="w-full grid grid-cols-2"
+        className="grid w-full grid-cols-2"
       />
 
       {tab === 'gp' ? (
@@ -200,7 +200,7 @@ function ScoreSheetBody({
               onChange={(e) => handleGpTextChange(e.target.value)}
               placeholder="0–10 or F…"
               aria-invalid={gpError !== null}
-              className={`mt-1.5 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`mt-1.5 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
                 gpError ? 'border-danger' : 'border-border-strong'
               }`}
             />
@@ -240,7 +240,7 @@ function ScoreSheetBody({
                   syncMarks(v, mseText, eseText)
                 }}
                 placeholder={`0–${course.marks.isa}…`}
-                className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
                   isaParsed.error ? 'border-danger' : 'border-border-strong'
                 }`}
               />
@@ -278,7 +278,7 @@ function ScoreSheetBody({
                     syncMarks(isaText, v, eseText)
                   }}
                   placeholder={`0–${course.marks.mse}…`}
-                  className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
                     mseParsed.error ? 'border-danger' : 'border-border-strong'
                   }`}
                 />
@@ -324,7 +324,7 @@ function ScoreSheetBody({
                     syncMarks(isaText, mseText, v)
                   }}
                   placeholder={`0–${course.marks.ese}…`}
-                  className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`mt-1 h-11 w-full rounded-lg border bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
                     eseParsed.error ? 'border-danger' : 'border-border-strong'
                   }`}
                 />
@@ -337,7 +337,7 @@ function ScoreSheetBody({
             ) : null}
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-border bg-bg px-3.5 py-2.5">
+          <div className="flex items-center justify-between rounded-lg border border-border bg-raised px-3.5 py-2.5">
             <div>
               <p className="text-xs text-text-secondary">Calculated result</p>
               <p className="mt-0.5 font-mono text-xs text-text-tertiary tabular-nums">

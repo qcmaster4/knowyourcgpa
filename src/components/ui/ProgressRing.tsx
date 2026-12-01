@@ -30,7 +30,7 @@ export function ProgressRing({
         r={radius}
         fill="none"
         stroke="currentColor"
-        strokeOpacity="0.16"
+        strokeOpacity="0.18"
         strokeWidth={strokeWidth}
       />
       <circle
@@ -38,12 +38,12 @@ export function ProgressRing({
         cy={size / 2}
         r={radius}
         fill="none"
-        stroke={pct >= 1 ? '#34D399' : 'currentColor'}
+        stroke={pct >= 1 ? 'var(--color-accent)' : 'currentColor'}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeDasharray={circumference}
         strokeDashoffset={offset}
-        className="transition-[stroke-dashoffset] duration-200 ease-out"
+        className="transition-[stroke-dashoffset] duration-200 ease-[var(--ease-ui)]"
       />
     </svg>
   )

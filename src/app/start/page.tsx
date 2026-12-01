@@ -58,11 +58,11 @@ export default function OnboardingPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
-      <header className="border-b border-border bg-bg">
-        <div className="mx-auto flex h-14 max-w-[680px] items-center justify-between px-4 sm:px-6">
+      <header className="h-14 border-b border-border bg-bg">
+        <div className="mx-auto flex h-full max-w-[680px] items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            className="inline-flex items-center gap-2 rounded-md py-1 text-sm font-medium tracking-[-0.01em] text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             <BrandMark className="h-5 w-5" />
             <span translate="no">CGPA Calci</span>
@@ -71,7 +71,7 @@ export default function OnboardingPage() {
           {hasSavedProfile ? (
             <Link
               href="/calculator"
-              className="text-xs font-medium text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-2 py-1"
+              className="rounded-md px-2 py-1 text-xs font-medium text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             >
               Return to calculator
             </Link>
@@ -85,7 +85,6 @@ export default function OnboardingPage() {
 
       <main id="main-content" className="flex-1">
         <div className="mx-auto max-w-[680px] px-4 py-8 sm:px-6 sm:py-12">
-          {/* Progress indicator */}
           <div
             className="grid grid-cols-3 gap-2"
             role="progressbar"
@@ -98,7 +97,7 @@ export default function OnboardingPage() {
               <div
                 key={s}
                 className={`h-1 rounded-full transition-colors duration-150 ${
-                  s <= step ? 'bg-accent' : 'bg-white/10'
+                  s <= step ? 'bg-accent' : 'bg-border-strong'
                 }`}
               />
             ))}
@@ -109,11 +108,11 @@ export default function OnboardingPage() {
               <p className="font-mono text-xs text-text-tertiary tabular-nums">1 / 3</p>
               <h1
                 id="step-1-heading"
-                className="mt-1.5 text-2xl font-medium tracking-tight text-text sm:text-3xl text-balance"
+                className="display-section mt-1.5 text-2xl text-text sm:text-3xl text-balance"
               >
                 Your specialization track
               </h1>
-              <p className="mt-1.5 text-sm text-text-secondary">
+              <p className="mt-2 text-sm text-text-secondary">
                 Select your B.Tech IT track so Programme Electives 1–6 fill in automatically.
               </p>
 
@@ -129,44 +128,44 @@ export default function OnboardingPage() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setTrack(id)}
-                      className={`group w-full rounded-xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer sm:p-5 ${
+                      className={`group w-full rounded-xl border panel-edge p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer sm:p-5 ${
                         selected
                           ? 'border-accent/70 bg-accent-tint/60'
-                          : 'border-border bg-surface hover:border-border-strong'
+                          : 'border-border bg-surface hover:border-border-strong hover:bg-raised'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="block min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-2">
                             <span className="font-mono text-xs font-medium text-accent">
                               {t.short}
                             </span>
                             <span className="text-base font-medium text-text">
                               {t.name}
                             </span>
-                          </div>
-                          <ul className="mt-3 grid grid-cols-1 gap-1 text-xs text-text-secondary sm:grid-cols-2">
+                          </span>
+                          <span className="mt-3 grid grid-cols-1 gap-1 text-xs text-text-secondary sm:grid-cols-2">
                             {electives.map((el, idx) => (
-                              <li key={el.code} className="truncate">
+                              <span key={el.code} className="block truncate">
                                 <span className="font-mono text-text-tertiary tabular-nums">
                                   PE{idx + 1}:
                                 </span>{' '}
                                 {el.name}
-                              </li>
+                              </span>
                             ))}
-                          </ul>
-                        </div>
+                          </span>
+                        </span>
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             selected
-                              ? 'border-accent bg-accent text-bg'
+                              ? 'border-accent bg-accent text-on-accent'
                               : 'border-border-strong bg-bg'
                           }`}
                           aria-hidden="true"
                         >
                           {selected ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} /> : null}
                         </span>
-                      </div>
+                      </span>
                     </button>
                   )
                 })}
@@ -179,11 +178,11 @@ export default function OnboardingPage() {
               <p className="font-mono text-xs text-text-tertiary tabular-nums">2 / 3</p>
               <h1
                 id="step-2-heading"
-                className="mt-1.5 text-2xl font-medium tracking-tight text-text sm:text-3xl text-balance"
+                className="display-section mt-1.5 text-2xl text-text sm:text-3xl text-balance"
               >
                 Your Multidisciplinary Minor
               </h1>
-              <p className="mt-1.5 text-sm text-text-secondary">
+              <p className="mt-2 text-sm text-text-secondary">
                 Select your MDM track. This sets your 4-credit MDM Course 3 in Semester 5.
               </p>
 
@@ -198,33 +197,33 @@ export default function OnboardingPage() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setMdm(id)}
-                      className={`w-full rounded-xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+                      className={`w-full rounded-xl border panel-edge p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
                         selected
                           ? 'border-accent/70 bg-accent-tint/60'
-                          : 'border-border bg-surface hover:border-border-strong'
+                          : 'border-border bg-surface hover:border-border-strong hover:bg-raised'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-base font-medium text-text">{item.title}</p>
-                          <p className="mt-1 text-xs text-text-secondary">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="block min-w-0">
+                          <span className="block text-base font-medium text-text">{item.title}</span>
+                          <span className="mt-1 block text-xs text-text-secondary">
                             <span translate="no" className="font-mono text-text-tertiary">
                               {item.code}
                             </span>{' '}
                             · {item.name}
-                          </p>
-                        </div>
+                          </span>
+                        </span>
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             selected
-                              ? 'border-accent bg-accent text-bg'
+                              ? 'border-accent bg-accent text-on-accent'
                               : 'border-border-strong bg-bg'
                           }`}
                           aria-hidden="true"
                         >
                           {selected ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} /> : null}
                         </span>
-                      </div>
+                      </span>
                     </button>
                   )
                 })}
@@ -237,11 +236,11 @@ export default function OnboardingPage() {
               <p className="font-mono text-xs text-text-tertiary tabular-nums">3 / 3</p>
               <h1
                 id="step-3-heading"
-                className="mt-1.5 text-2xl font-medium tracking-tight text-text sm:text-3xl text-balance"
+                className="display-section mt-1.5 text-2xl text-text sm:text-3xl text-balance"
               >
                 Your Value Education course
               </h1>
-              <p className="mt-1.5 text-sm text-text-secondary">
+              <p className="mt-2 text-sm text-text-secondary">
                 Choose the 2-credit VEC option you took or plan to take in Semester 5.
               </p>
 
@@ -256,30 +255,30 @@ export default function OnboardingPage() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setVec(id)}
-                      className={`w-full rounded-xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+                      className={`w-full rounded-xl border panel-edge p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
                         selected
                           ? 'border-accent/70 bg-accent-tint/60'
-                          : 'border-border bg-surface hover:border-border-strong'
+                          : 'border-border bg-surface hover:border-border-strong hover:bg-raised'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <span translate="no" className="font-mono text-xs text-accent">
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="block min-w-0">
+                          <span translate="no" className="block font-mono text-xs text-accent">
                             {item.code}
                           </span>
-                          <p className="mt-0.5 text-base font-medium text-text">{item.name}</p>
-                        </div>
+                          <span className="mt-0.5 block text-base font-medium text-text">{item.name}</span>
+                        </span>
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             selected
-                              ? 'border-accent bg-accent text-bg'
+                              ? 'border-accent bg-accent text-on-accent'
                               : 'border-border-strong bg-bg'
                           }`}
                           aria-hidden="true"
                         >
                           {selected ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} /> : null}
                         </span>
-                      </div>
+                      </span>
                     </button>
                   )
                 })}
@@ -296,7 +295,7 @@ export default function OnboardingPage() {
             ) : (
               <Link
                 href="/"
-                className="inline-flex h-11 items-center px-2 text-sm text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+                className="inline-flex h-11 items-center rounded-lg px-2 text-sm text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
               >
                 Cancel
               </Link>

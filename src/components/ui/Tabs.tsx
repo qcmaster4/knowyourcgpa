@@ -24,7 +24,7 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex rounded-lg border border-border bg-bg p-0.5 ${className}`}
+      className={`inline-flex rounded-lg border border-border bg-bg p-1 ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value
@@ -35,9 +35,9 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`min-h-[36px] rounded-[6px] px-3 text-xs font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+            className={`min-h-[36px] rounded-[6px] px-3 text-xs font-medium transition-colors duration-150 ease-[var(--ease-ui)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
               active
-                ? 'bg-raised text-text border border-border-strong'
+                ? 'bg-raised text-text border border-border-strong panel-edge'
                 : 'text-text-secondary hover:text-text border border-transparent'
             }`}
           >

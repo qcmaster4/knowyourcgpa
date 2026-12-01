@@ -14,11 +14,11 @@ export function Nav() {
   const hasProfile = hydrated && isProfileComplete(state.profile)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 h-14 border-b border-border bg-bg/95 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 rounded-lg py-1 text-sm font-medium text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex items-center gap-2.5 rounded-lg py-1 text-sm font-medium tracking-[-0.01em] text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
         >
           <BrandMark className="h-5 w-5 text-text" />
           <span translate="no">CGPA Calci</span>
@@ -27,19 +27,19 @@ export function Nav() {
         <nav aria-label="Primary" className="hidden items-center gap-6 sm:flex">
           <a
             href="#how-it-works"
-            className="text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5"
+            className="rounded-md px-1.5 py-1 text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             How it works
           </a>
           <Link
             href="/help"
-            className="text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5"
+            className="rounded-md px-1.5 py-1 text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             Help
           </Link>
           <Link
             href={hasProfile ? '/calculator' : '/start'}
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-accent px-3.5 text-sm font-medium text-bg transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             Open calculator
           </Link>
@@ -50,7 +50,7 @@ export function Nav() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={menuOpen}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-white/[0.05] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:hidden cursor-pointer"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-raised hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:hidden cursor-pointer"
         >
           <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -66,14 +66,14 @@ export function Nav() {
           <a
             href="#how-it-works"
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-text hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-text transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             How it works
           </a>
           <Link
             href="/help"
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-text hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-text transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             Help &amp; formula
           </Link>
@@ -81,7 +81,7 @@ export function Nav() {
             <Link
               href={hasProfile ? '/calculator' : '/start'}
               onClick={() => setMenuOpen(false)}
-              className="flex h-11 w-full items-center justify-center rounded-lg bg-accent text-sm font-medium text-bg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="flex h-11 w-full items-center justify-center rounded-lg bg-accent text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               Open calculator
             </Link>

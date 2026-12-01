@@ -47,7 +47,9 @@ export function SemesterCard({
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-medium text-text">Semester {sem}</h2>
+            <h2 className="text-lg font-medium tracking-[-0.015em] text-text">
+              Semester {sem}
+            </h2>
             <span className="rounded-full border border-border bg-raised px-2.5 py-0.5 font-mono text-xs text-text-secondary tabular-nums">
               {summary.credits} cr
             </span>
@@ -77,14 +79,14 @@ export function SemesterCard({
           {summary.isComplete ? (
             <>
               <p className="text-xs text-text-secondary">SGPA</p>
-              <p className="mt-0.5 text-3xl font-medium tracking-tight text-accent">
+              <p className="mt-0.5 text-3xl font-semibold tracking-[-0.03em] text-accent">
                 <NumberDisplay value={summary.displaySgpa} decimals={2} />
               </p>
             </>
           ) : summary.provisionalSgpa !== null ? (
             <>
               <p className="text-xs text-warning">Provisional · Not counted yet</p>
-              <p className="mt-0.5 text-2xl font-medium tracking-tight text-text-secondary">
+              <p className="mt-0.5 text-2xl font-semibold tracking-[-0.025em] text-text-secondary">
                 <NumberDisplay value={summary.provisionalSgpa} decimals={2} />
               </p>
             </>
@@ -118,9 +120,9 @@ export function SemesterCard({
             type="button"
             aria-pressed={showWorking}
             onClick={() => setShowWorking((v) => !v)}
-            className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+            className={`inline-flex h-9 items-center rounded-lg border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
               showWorking
-                ? 'border-accent/50 bg-accent-tint text-accent'
+                ? 'border-accent/55 bg-accent-tint text-accent'
                 : 'border-border bg-raised text-text-secondary hover:border-border-strong hover:text-text'
             }`}
           >
@@ -158,10 +160,10 @@ export function SemesterCard({
           </div>
 
           {showWorking ? (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-bg px-3.5 py-2.5 font-mono text-xs text-text-secondary tabular-nums">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-raised px-3.5 py-2.5 font-mono text-xs text-text-secondary tabular-nums">
               <span>
-                Σ weighted = <strong className="text-text">{summary.weightedTotal}</strong> · Σ credits ={' '}
-                <strong className="text-text">{summary.credits}</strong>
+                Σ weighted = <strong className="font-medium text-text">{summary.weightedTotal}</strong> · Σ credits ={' '}
+                <strong className="font-medium text-text">{summary.credits}</strong>
               </span>
               <span className="text-text">
                 {summary.isComplete

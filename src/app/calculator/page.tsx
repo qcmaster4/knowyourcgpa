@@ -42,25 +42,25 @@ import { storeActions, useAppStore } from '@/lib/store'
 function CalculatorSkeleton() {
   return (
     <div className="min-h-dvh bg-bg" aria-busy="true" aria-label="Loading calculator">
-      <div className="border-b border-border px-4 py-3.5">
-        <div className="mx-auto flex max-w-[1040px] items-center justify-between">
-          <div className="h-7 w-32 animate-pulse rounded-md bg-white/[0.06]" />
-          <div className="h-8 w-24 animate-pulse rounded-md bg-white/[0.06]" />
+      <div className="h-14 border-b border-border px-4">
+        <div className="mx-auto flex h-full max-w-[1040px] items-center justify-between">
+          <div className="h-6 w-32 animate-pulse rounded-md bg-surface" />
+          <div className="h-8 w-24 animate-pulse rounded-md bg-surface" />
         </div>
       </div>
       <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="hidden lg:block lg:col-span-3 space-y-2">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-12 animate-pulse rounded-lg bg-white/[0.04]" />
+              <div key={i} className="h-12 animate-pulse rounded-lg bg-surface" />
             ))}
           </div>
           <div className="lg:col-span-6 space-y-3">
-            <div className="h-64 animate-pulse rounded-xl bg-white/[0.04]" />
+            <div className="h-72 animate-pulse rounded-xl bg-surface" />
           </div>
           <div className="hidden lg:block lg:col-span-3 space-y-4">
-            <div className="h-44 animate-pulse rounded-xl bg-white/[0.04]" />
-            <div className="h-40 animate-pulse rounded-xl bg-white/[0.04]" />
+            <div className="h-44 animate-pulse rounded-xl bg-surface" />
+            <div className="h-40 animate-pulse rounded-xl bg-surface" />
           </div>
         </div>
       </div>
@@ -176,14 +176,14 @@ export default function CalculatorPage() {
     hasChanges && delta !== null && deltaInfo.direction !== 'flat'
 
   return (
-    <div className="min-h-dvh bg-bg flex flex-col">
+    <div className="flex min-h-dvh flex-col bg-bg">
       {/* Desktop top bar */}
-      <header className="hidden lg:block border-b border-border bg-bg print:hidden">
-        <div className="mx-auto flex h-14 max-w-[1040px] items-center justify-between px-6">
+      <header className="hidden h-14 border-b border-border bg-bg lg:block print:hidden">
+        <div className="mx-auto flex h-full max-w-[1040px] items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm font-medium text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              className="inline-flex items-center gap-2 rounded-md py-1 text-sm font-medium tracking-[-0.01em] text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             >
               <BrandMark className="h-5 w-5" />
               <span translate="no">CGPA Calci</span>
@@ -215,7 +215,7 @@ export default function CalculatorPage() {
         </div>
       </header>
 
-      {/* Mobile sticky summary + semester tabs */}
+      {/* Mobile sticky summary + mobile-only semester tabs */}
       <SummaryBar
         cgpa={result.cgpa}
         countedCount={result.countedCount}
@@ -232,6 +232,7 @@ export default function CalculatorPage() {
       />
 
       <SemesterTabs
+        variant="mobile"
         semesters={result.semesters}
         activeSem={activeSem}
         onSelect={handleSelectSem}
@@ -240,13 +241,14 @@ export default function CalculatorPage() {
       {/* Main workspace */}
       <main
         id="main-content"
-        className="flex-1 mx-auto w-full max-w-[1040px] px-4 py-5 pb-28 sm:px-6 lg:py-8 lg:pb-12 print:hidden"
+        className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-5 pb-28 sm:px-6 lg:py-8 lg:pb-12 print:hidden"
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Desktop Left Rail */}
           <aside className="hidden lg:block lg:col-span-3">
             <div className="sticky top-6 space-y-4">
               <SemesterTabs
+                variant="desktop"
                 semesters={result.semesters}
                 activeSem={activeSem}
                 onSelect={handleSelectSem}
@@ -258,7 +260,7 @@ export default function CalculatorPage() {
           </aside>
 
           {/* Center Panel */}
-          <section className="lg:col-span-6 min-w-0" aria-label={`Semester ${activeSem} scores`}>
+          <section className="min-w-0 lg:col-span-6" aria-label={`Semester ${activeSem} scores`}>
             {activeSem <= 4 ? (
               <SgpaOnlyCard
                 sem={activeSem}
@@ -289,12 +291,12 @@ export default function CalculatorPage() {
           {/* Desktop Right Column */}
           <aside className="hidden lg:block lg:col-span-3">
             <div className="sticky top-6 space-y-4">
-              <Card className="p-4">
+              <Card className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-xs text-text-secondary">Overall CGPA</p>
                     <p
-                      className="mt-1 text-4xl font-medium tracking-tight text-text"
+                      className="mt-1 text-4xl font-semibold tracking-[-0.03em] text-text"
                       aria-live="polite"
                     >
                       <NumberDisplay value={result.cgpa} decimals={2} />
@@ -326,7 +328,7 @@ export default function CalculatorPage() {
                         storeActions.resetSessionChanges()
                         notify('Restored values from when you opened this page')
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-warning transition-colors hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs font-medium text-warning transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                       <span>Reset session changes</span>
@@ -418,7 +420,7 @@ export default function CalculatorPage() {
             <Link
               href="/help"
               onClick={() => setHelpOpen(false)}
-              className="rounded px-1 py-0.5 text-xs font-medium text-accent hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded px-1 py-0.5 text-xs font-medium text-accent hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             >
               Open full Help page
             </Link>

@@ -57,31 +57,31 @@ export function ExportMenu({
           type="button"
           disabled={exporting}
           onClick={handleExcelExport}
-          className="flex min-h-[60px] w-full items-center gap-3.5 rounded-xl border border-border-strong bg-raised px-4 py-3 text-left transition-colors hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 cursor-pointer"
+          className="flex min-h-[60px] w-full items-center gap-3.5 rounded-xl border border-border-strong bg-raised panel-edge px-4 py-3 text-left transition-colors duration-150 hover:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 disabled:opacity-50 cursor-pointer"
         >
           <FileSpreadsheet className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-text">
+          <span className="block min-w-0">
+            <span className="block text-sm font-medium text-text">
               {exporting ? 'Building Excel workbook…' : 'Download Excel (.xlsx)'}
-            </p>
-            <p className="mt-0.5 text-xs text-text-secondary">
+            </span>
+            <span className="mt-0.5 block text-xs text-text-secondary">
               Summary + Sem 5–8 sheets with live formulas and cached values.
-            </p>
-          </div>
+            </span>
+          </span>
         </button>
 
         <button
           type="button"
           onClick={handlePdfPrint}
-          className="flex min-h-[60px] w-full items-center gap-3.5 rounded-xl border border-border-strong bg-raised px-4 py-3 text-left transition-colors hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+          className="flex min-h-[60px] w-full items-center gap-3.5 rounded-xl border border-border-strong bg-raised panel-edge px-4 py-3 text-left transition-colors duration-150 hover:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
         >
           <Printer className="h-5 w-5 shrink-0 text-text-secondary" strokeWidth={1.5} aria-hidden="true" />
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-text">Print / Save as PDF</p>
-            <p className="mt-0.5 text-xs text-text-secondary">
+          <span className="block min-w-0">
+            <span className="block text-sm font-medium text-text">Print / Save as PDF</span>
+            <span className="mt-0.5 block text-xs text-text-secondary">
               On your phone, choose Save as PDF in the print dialog.
-            </p>
-          </div>
+            </span>
+          </span>
         </button>
 
         {exportError ? (

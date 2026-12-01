@@ -42,7 +42,7 @@ export function Tooltip({
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded text-text-tertiary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+        className="inline-flex h-6 w-6 items-center justify-center rounded text-text-tertiary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
       >
         <Info className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
       </button>
@@ -50,7 +50,7 @@ export function Tooltip({
         <span
           id={tipId}
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-40 mb-2 w-56 -translate-x-1/2 rounded-lg border border-border-strong bg-raised px-3 py-2 text-xs leading-relaxed text-text-secondary shadow-xl"
+          className="absolute bottom-full left-1/2 z-40 mb-2 w-56 -translate-x-1/2 rounded-lg border border-border-strong bg-overlay panel-edge px-3 py-2 text-xs leading-relaxed text-text-secondary"
         >
           {content}
         </span>

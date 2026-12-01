@@ -1,8 +1,9 @@
+import { Card } from '@/components/ui/Card'
 import { GRADE_BANDS } from '@/config/rules'
 
 export function GradeTable() {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+    <Card className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-border text-text-secondary">
@@ -16,7 +17,7 @@ export function GradeTable() {
         </thead>
         <tbody className="divide-y divide-border">
           {GRADE_BANDS.map((band) => (
-            <tr key={band.label} className="hover:bg-white/[0.02]">
+            <tr key={band.label} className="transition-colors hover:bg-raised/60">
               <td className="px-4 py-2.5 text-text">{band.rangeText}</td>
               <td
                 className={`px-4 py-2.5 text-right font-mono font-medium tabular-nums ${
@@ -29,6 +30,6 @@ export function GradeTable() {
           ))}
         </tbody>
       </table>
-    </div>
+    </Card>
   )
 }
