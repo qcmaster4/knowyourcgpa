@@ -19,16 +19,16 @@ export default function HelpPage() {
         <div className="mx-auto max-w-[820px] px-4 py-10 sm:px-6 sm:py-14">
           <Link
             href="/calculator"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5"
+            className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-medium text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             <span>Back to calculator</span>
           </Link>
 
-          <h1 className="mt-4 text-3xl font-medium tracking-tight text-text sm:text-4xl text-balance">
+          <h1 className="display-section mt-4 text-3xl text-text sm:text-4xl text-balance">
             How your score is calculated
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+          <p className="mt-2.5 text-sm leading-relaxed text-text-secondary sm:text-base">
             Every rule used in CGPA Calci comes from the Vidyalankar Institute of Technology B.Tech Information Technology NEP R-2024 curriculum.
           </p>
 

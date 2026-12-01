@@ -1,31 +1,48 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Four-step dark surface ladder (app workspace) */
   --color-bg: #09090B;
-  --color-surface: #101013;
-  --color-raised: #16161A;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
-  --color-text: #ECECEF;
-  --color-text-secondary: #A1A1AA;
-  --color-text-tertiary: #71717A;
+  --color-surface: #0F1012;
+  --color-raised: #151619;
+  --color-overlay: #1A1B1F;
+
+  /* Hairline border tokens */
+  --color-border: #23252A;
+  --color-border-strong: #34363D;
+
+  /* Text hierarchy (>= 4.5:1 AA contrast across dark surfaces) */
+  --color-text: #F7F8F8;
+  --color-text-secondary: #B8BEC9;
+  --color-text-tertiary: #8A8F98;
+
+  /* Single emerald accent + semantic states */
   --color-accent: #34D399;
   --color-accent-hover: #5EEAB0;
   --color-accent-tint: rgba(52, 211, 153, 0.12);
+  --color-on-accent: #052E1C;
   --color-warning: #F59E0B;
   --color-danger: #F87171;
+
+  /* Typography */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-strata-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-strata-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing & motion tokens */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
   color-scheme: dark;
+  --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
 html {
-  background-color: #09090B;
-  color: #ECECEF;
-  -webkit-tap-highlight-color: rgba(52, 211, 153, 0.12);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-tap-highlight-color: var(--color-accent-tint);
   scroll-padding-top: 6rem;
   scroll-padding-bottom: 6rem;
 }
@@ -44,7 +61,140 @@ body {
   overflow-x: clip;
 }
 
-/* Touch optimization & number alignment */
+/* Subtle top-edge pixel highlight for lifted dark panels */
+.panel-edge {
+  box-shadow: var(--panel-highlight);
+}
+
+.display-hero {
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.display-section {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   Strata AI Landing Hero Design System
+   ========================================================================== */
+.strata-shell {
+  --strata-bg: #0d0c11;
+  --strata-ink: #ffffff;
+  --strata-nav: #b9b8bb;
+  --strata-muted: #d3d3d7;
+  --strata-wordmark: #bdbdc1;
+  --strata-sup: #9ff0ec;
+  --strata-kicker: #bdf7ee;
+  --strata-logo-row: #bcbcbf;
+  --strata-violet-start: #4d19b1;
+  --strata-violet-end: #6f5adc;
+  --u: max(0.468px, calc(100dvh / 1455));
+  --f: clamp(0.55px, 0.449px + 0.0284vw, 0.76px);
+  background-color: var(--strata-bg);
+  color: var(--strata-ink);
+  font-family: var(--font-strata-body);
+}
+
+.strata-grid-bg {
+  background-color: #0d0c11;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.strata-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px) brightness(1.15) saturate(0.9);
+  -webkit-backdrop-filter: blur(10px) brightness(1.15) saturate(0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.strata-btn-violet {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 28px rgba(109, 40, 217, 0.42);
+}
+
+.strata-btn-violet:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+}
+
+.strata-headline-line {
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 68%, #9ca0ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.strata-artwork-mask {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 42%, rgba(0, 0, 0, 0.85) 58%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 42%, rgba(0, 0, 0, 0.85) 58%, transparent 74%);
+}
+
+@keyframes strataBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.strata-bob {
+  animation: strataBob 6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   NEXOVA 404 / Error Page Design System
+   ========================================================================== */
+.four-oh-four {
+  text-shadow:
+    0 0 80px rgba(255, 255, 255, 0.3),
+    0 0 160px rgba(255, 255, 255, 0.1);
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.10);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Touch optimization & tabular numbers */
 button,
 a,
 input,
@@ -67,7 +217,6 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Subtle custom scrollbar for horizontal semester tabs on desktop */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -84,6 +233,9 @@ input[type="number"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .strata-bob {
+    animation: none !important;
   }
 }
 

@@ -50,7 +50,7 @@ export function SummaryBar({
         <div className="min-w-0">
           <div className="flex items-baseline gap-2.5">
             <span
-              className="text-3xl font-medium tracking-tight text-text"
+              className="text-3xl font-semibold tracking-[-0.03em] text-text"
               aria-live="polite"
             >
               <NumberDisplay value={cgpa} decimals={2} />
@@ -73,12 +73,12 @@ export function SummaryBar({
           </p>
         </div>
 
-        <div className="relative flex shrink-0 items-center gap-1">
+        <div className="relative flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onOpenHelp}
             aria-label="How scores are calculated"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-white/[0.05] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-raised hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
           >
             <HelpCircle className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -88,7 +88,7 @@ export function SummaryBar({
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="More actions"
             aria-expanded={menuOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-white/[0.05] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-raised hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
           >
             <MoreVertical className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -102,7 +102,7 @@ export function SummaryBar({
               />
               <div
                 role="menu"
-                className="absolute right-0 top-full z-50 mt-1.5 w-48 rounded-xl border border-border-strong bg-raised p-1.5 shadow-2xl"
+                className="absolute right-0 top-full z-50 mt-1.5 w-48 rounded-xl border border-border-strong bg-overlay panel-edge p-1.5"
               >
                 <button
                   type="button"
@@ -111,7 +111,7 @@ export function SummaryBar({
                     setMenuOpen(false)
                     onOpenExport()
                   }}
-                  className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-text hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                  className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-text transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
                 >
                   <span>Export sheet / PDF</span>
                 </button>
@@ -122,7 +122,7 @@ export function SummaryBar({
                     setMenuOpen(false)
                     onOpenSettings()
                   }}
-                  className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-text hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                  className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-text transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
                 >
                   <Settings className="h-4 w-4 text-text-secondary" strokeWidth={1.5} aria-hidden="true" />
                   <span>Settings</span>
@@ -135,7 +135,7 @@ export function SummaryBar({
                       setMenuOpen(false)
                       onResetChanges()
                     }}
-                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-warning hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm text-warning transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                     <span>Reset changes</span>

@@ -31,17 +31,19 @@ export function HeroCalc() {
 
   return (
     <div
-      className="rounded-xl border border-border-strong bg-surface p-4 sm:p-5"
+      className="rounded-2xl border border-border-strong bg-surface panel-edge p-4 sm:p-6"
       aria-label="Interactive semester preview calculator"
     >
       <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
         <div>
-          <p className="text-xs text-text-secondary">Interactive preview</p>
-          <p className="mt-0.5 text-sm font-medium text-text">Semester 6 sample</p>
+          <p className="text-xs text-text-tertiary">Interactive preview</p>
+          <p className="mt-0.5 text-sm font-medium tracking-[-0.01em] text-text">
+            Semester 6 sample
+          </p>
         </div>
         <div className="text-right">
           <p className="text-xs text-text-secondary">Live SGPA</p>
-          <p className="mt-0.5 text-3xl font-medium tracking-tight text-accent" aria-live="polite">
+          <p className="mt-0.5 text-3xl font-semibold tracking-[-0.03em] text-accent" aria-live="polite">
             <NumberDisplay value={sgpa} decimals={2} />
           </p>
         </div>
@@ -51,7 +53,7 @@ export function HeroCalc() {
         {DEMO_COURSES.map((course) => {
           const current = scores[course.id] ?? 0
           return (
-            <div key={course.id} className="py-3.5 first:pt-3.5 last:pb-3">
+            <div key={course.id} className="py-3.5 first:pt-3.5 last:pb-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-text">{course.name}</p>
@@ -68,7 +70,7 @@ export function HeroCalc() {
                 </span>
               </div>
 
-              <div className="mt-2.5 grid grid-cols-7 gap-1.5" role="group" aria-label={`Grade point for ${course.name}`}>
+              <div className="mt-2.5 grid grid-cols-7 gap-2" role="group" aria-label={`Grade point for ${course.name}`}>
                 {CHIPS.map((gp) => {
                   const selected = current === gp
                   const isFail = gp === 0
@@ -78,12 +80,12 @@ export function HeroCalc() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setScores((prev) => ({ ...prev, [course.id]: gp }))}
-                      className={`h-9 min-h-[36px] rounded-md border font-mono text-xs font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+                      className={`h-9 min-h-[36px] rounded-lg border font-mono text-xs font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
                         selected
                           ? isFail
-                            ? 'border-danger/60 bg-danger/15 text-danger'
-                            : 'border-accent/60 bg-accent-tint text-accent'
-                          : 'border-border bg-raised text-text-secondary hover:border-border-strong hover:text-text'
+                            ? 'border-danger/70 bg-danger/20 text-red-200'
+                            : 'border-accent bg-accent/20 text-accent'
+                          : 'border-white/20 bg-raised text-text hover:border-white/40 hover:bg-overlay'
                       }`}
                     >
                       {isFail ? 'F' : gp}
@@ -96,11 +98,11 @@ export function HeroCalc() {
         })}
       </div>
 
-      <div className="mt-2 flex items-center justify-between rounded-lg border border-border bg-bg px-3 py-2 font-mono text-xs text-text-secondary tabular-nums">
+      <div className="mt-1 flex items-center justify-between rounded-lg border border-border bg-raised px-3.5 py-2.5 font-mono text-xs text-text-secondary tabular-nums">
         <span>
           {weightedTotal} ÷ {totalCredits} credits
         </span>
-        <span className="text-text">{sgpa.toFixed(4)}</span>
+        <span className="font-medium text-text">{sgpa.toFixed(4)}</span>
       </div>
     </div>
   )

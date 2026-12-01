@@ -71,14 +71,14 @@ export function SgpaOnlyCard({
       {!embedded ? (
         <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
           <div>
-            <h2 className="text-lg font-medium text-text">Semester {sem}</h2>
+            <h2 className="text-lg font-medium tracking-[-0.015em] text-text">Semester {sem}</h2>
             <p className="mt-0.5 font-mono text-xs text-text-secondary tabular-nums">
               {credits} credits · Final SGPA only
             </p>
           </div>
           <div className="text-right">
             <p className="text-xs text-text-secondary">SGPA</p>
-            <p className="mt-0.5 text-2xl font-medium text-accent">
+            <p className="mt-0.5 text-2xl font-semibold tracking-[-0.025em] text-accent">
               <NumberDisplay value={value} decimals={2} />
             </p>
           </div>
@@ -107,7 +107,7 @@ export function SgpaOnlyCard({
             placeholder="e.g. 9.42…"
             aria-invalid={error !== null}
             aria-describedby={error ? errorId : undefined}
-            className={`h-12 w-full max-w-[200px] rounded-lg border bg-raised px-3.5 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`h-12 w-full max-w-[200px] rounded-lg border bg-raised px-3.5 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
               error ? 'border-danger' : 'border-border-strong'
             }`}
           />
@@ -118,7 +118,7 @@ export function SgpaOnlyCard({
                 setDraft({ sem, syncedValue: null, text: '', error: null })
                 onChange(null)
               }}
-              className="inline-flex h-11 items-center rounded-lg border border-border px-3 text-xs font-medium text-text-secondary transition-colors hover:border-border-strong hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="inline-flex h-11 items-center rounded-lg border border-border bg-raised px-3.5 text-xs font-medium text-text-secondary transition-colors hover:border-border-strong hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
             >
               Clear
             </button>

@@ -26,7 +26,7 @@ export function MarksConverter() {
   const gp = percentage !== null ? percentageToGradePoint(percentage) : null
 
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="p-4 sm:p-6">
       <h3 className="text-sm font-medium text-text">Quick marks converter</h3>
       <p className="mt-1 text-xs text-text-secondary">
         Check how any raw mark total maps to a grade point. Percentage is never rounded before the band lookup.
@@ -48,7 +48,7 @@ export function MarksConverter() {
             onChange={(e) => setObtainedRaw(e.target.value)}
             placeholder="e.g. 56…"
             autoComplete="off"
-            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           />
         </div>
 
@@ -67,11 +67,11 @@ export function MarksConverter() {
             onChange={(e) => setTotalRaw(e.target.value)}
             placeholder="e.g. 75…"
             autoComplete="off"
-            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 font-mono text-base text-text tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-1.5 h-11 w-full rounded-lg border border-border-strong bg-raised px-3 font-mono text-base text-text tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           />
         </div>
 
-        <div className="flex h-11 items-center justify-between rounded-lg border border-border bg-bg px-3.5">
+        <div className="flex h-11 items-center justify-between rounded-lg border border-border bg-raised px-3.5">
           <span className="text-xs text-text-secondary">
             {percentage !== null ? `${percentage.toFixed(2)}%` : 'Result'}
           </span>

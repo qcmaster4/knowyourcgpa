@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { Card } from '@/components/ui/Card'
 
 const HELP_FAQ_ITEMS = [
   {
@@ -25,13 +26,13 @@ const HELP_FAQ_ITEMS = [
 
 export function HelpFaq() {
   return (
-    <div className="divide-y divide-border rounded-xl border border-border bg-surface">
+    <Card className="divide-y divide-border overflow-hidden">
       {HELP_FAQ_ITEMS.map((item) => (
         <details key={item.q} className="group">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-medium text-text hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-medium text-text transition-colors duration-150 hover:bg-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70">
             <span>{item.q}</span>
             <ChevronDown
-              className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-150 group-open:rotate-180"
+              className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-150 ease-[var(--ease-ui)] group-open:rotate-180"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -41,6 +42,6 @@ export function HelpFaq() {
           </p>
         </details>
       ))}
-    </div>
+    </Card>
   )
 }

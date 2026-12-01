@@ -87,10 +87,10 @@ export function SubjectRow({
   const isMarksMode = entry?.mode === 'marks'
 
   return (
-    <div className="flex items-center justify-between gap-3 py-3 first:pt-2.5 last:pb-2.5">
+    <div className="flex items-center justify-between gap-3 py-3.5 first:pt-3 last:pb-3">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <p className="text-sm font-medium text-text leading-snug">{course.name}</p>
+          <p className="text-sm font-medium leading-snug text-text">{course.name}</p>
           {course.tag ? (
             <span className="inline-flex items-center rounded-full border border-border-strong bg-raised px-2 py-0.5 text-[11px] text-text-secondary">
               {course.tag}
@@ -102,16 +102,16 @@ export function SubjectRow({
           <span translate="no" className="font-mono">
             {course.code}
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>{KIND_LABEL[course.kind]}</span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span className="font-mono text-text-secondary tabular-nums">
             {course.credits} cr
           </span>
           {isMarksMode && percentage !== null ? (
             <>
-              <span>·</span>
-              <span className="font-mono text-accent/85 tabular-nums">
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-accent tabular-nums">
                 {percentage.toFixed(1)}%
               </span>
             </>
@@ -133,12 +133,12 @@ export function SubjectRow({
           type="button"
           onClick={() => onOpenSheet(course.id)}
           aria-label={`Set score for ${course.name}, current ${formatGradePointLabel(gp)}`}
-          className={`inline-flex h-11 min-w-[52px] items-center justify-center rounded-lg border px-2.5 font-mono text-base font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+          className={`inline-flex h-11 min-w-[52px] items-center justify-center rounded-lg border px-2.5 font-mono text-base font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer ${
             gp === null
-              ? 'border-border-strong bg-raised text-text-tertiary'
+              ? 'border-white/25 bg-raised text-text-secondary'
               : isFail
-                ? 'border-danger/50 bg-danger/15 text-danger'
-                : 'border-accent/50 bg-accent-tint text-accent'
+                ? 'border-danger/70 bg-danger/20 text-red-200'
+                : 'border-accent bg-accent/20 text-accent'
           }`}
         >
           {formatGradePointLabel(gp)}
@@ -146,7 +146,7 @@ export function SubjectRow({
       </div>
 
       {/* Desktop direct numeric input + marks sheet trigger */}
-      <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+      <div className="hidden shrink-0 items-center gap-2 sm:flex">
         <input
           type="text"
           name={`gp-${course.id}`}
@@ -159,14 +159,14 @@ export function SubjectRow({
           placeholder="–"
           onChange={(e) => handleDesktopInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          className={`h-10 w-14 rounded-lg border bg-raised px-2 text-center font-mono text-base font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          className={`h-10 w-14 rounded-lg border bg-raised px-2 text-center font-mono text-base font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
             inlineError
               ? 'border-danger text-danger'
               : gp === null
                 ? 'border-border-strong text-text placeholder:text-text-tertiary'
                 : isFail
-                  ? 'border-danger/50 bg-danger/10 text-danger'
-                  : 'border-accent/40 text-accent'
+                  ? 'border-danger/55 bg-danger/10 text-danger'
+                  : 'border-accent/45 text-accent'
           }`}
         />
 
@@ -175,7 +175,7 @@ export function SubjectRow({
           onClick={() => onOpenSheet(course.id)}
           aria-label={`Open score & marks entry for ${course.name}`}
           title="Chips or ISA/MSE/ESE marks"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-raised text-text-secondary transition-colors hover:border-border-strong hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-raised text-text-secondary transition-colors duration-150 hover:border-border-strong hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 cursor-pointer"
         >
           <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         </button>
